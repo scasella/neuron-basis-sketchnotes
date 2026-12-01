@@ -351,6 +351,12 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
 .hubfoot a:focus-visible,.pages-pop a.hub:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px;border-radius:8px}
 /* on a foldable phone opened flat the centre of the page is the fold: keep the line in the left half */
 @media (hover: none) and (pointer: coarse) and (min-width: 880px) and (max-width: 1099px) and (max-height: 720px){ .hubfoot{text-align:left} }
+
+/* WebKit measures and paints the handwriting font's contextual alternates differently, which swallows the space before a link or a no-break span. Turn them off for page text in Safari only; drawings keep theirs (their widths are pinned). */
+@supports (font:-apple-system-body){
+  .page{font-feature-settings:'calt' 0}
+  .page svg{font-feature-settings:normal}
+}
 </style>
 
 <div class="bezel" aria-hidden="true"><i></i><i></i></div>
