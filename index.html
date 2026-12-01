@@ -341,6 +341,16 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
   body[data-tool="read"] .dock-right{gap:6px}
 }
 @media (hover: none) and (pointer: coarse) and (min-width: 880px) and (max-width: 1099px) and (max-height: 720px){ .ar.to-fig{transform:none} }
+
+/* the way back to the index of all lessons: a row at the top of the pages list, and a line after the last page */
+.pages-pop a.hub{margin-bottom:6px;border-bottom:1px solid var(--ui-border);border-radius:12px 12px 4px 4px}
+.pages-pop a.hub svg{grid-row:span 2;align-self:center;justify-self:center;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hubfoot{position:relative;z-index:1;margin:44px 0 0;padding:30px 0 6px;text-align:center;font:600 1.02rem/1.35 var(--f-marker)}
+.hubfoot::before{content:"";position:absolute;left:-12px;right:-12px;top:0;border-top:2px dashed var(--dot)}
+.hubfoot a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--m-magenta);text-decoration-thickness:2px;text-underline-offset:5px}
+.hubfoot a:focus-visible,.pages-pop a.hub:focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px;border-radius:8px}
+/* on a foldable phone opened flat the centre of the page is the fold: keep the line in the left half */
+@media (hover: none) and (pointer: coarse) and (min-width: 880px) and (max-width: 1099px) and (max-height: 720px){ .hubfoot{text-align:left} }
 </style>
 
 <div class="bezel" aria-hidden="true"><i></i><i></i></div>
@@ -350,7 +360,7 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
     <span class="ask-q"><span id="askText">Can we read a language model one neuron at a time?</span><span class="caret" aria-hidden="true"></span></span>
     <span class="ask-n"><span id="askN">1 / 10</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></span>
   </button>
-  <nav class="pop pages-pop" id="pagesPop" hidden aria-label="Pages"><ol><li><a href="#cover" data-i="0" style="--pc:var(--lemon)"><b>1</b><span>Returning to the neuron basis</span><small>Can we read a language model one neuron at a time?</small></a></li><li><a href="#one-neuron" data-i="1" style="--pc:var(--sky)"><b>2</b><span>One neuron, one small job</span><small>What does a single neuron actually do?</small></a></li><li><a href="#many-meanings" data-i="2" style="--pc:var(--rose)"><b>3</b><span>Objection 1: many meanings</span><small>Doesn’t one neuron mean lots of unrelated things?</small></a></li><li><a href="#drift" data-i="3" style="--pc:var(--sage)"><b>4</b><span>Objection 2: drifting meaning</span><small>Doesn’t meaning drift from layer to layer?</small></a></li><li><a href="#facts" data-i="4" style="--pc:var(--lilac)"><b>5</b><span>Objection 3: smeared facts</span><small>Aren’t facts smeared across thousands of neurons?</small></a></li><li><a href="#at-work" data-i="5" style="--pc:var(--lime)"><b>6</b><span>Neurons at work</span><small>Can neurons detect and steer with no extra training?</small></a></li><li><a href="#finetunes" data-i="6" style="--pc:var(--peach)"><b>7</b><span>Case 1: auditing finetunes</span><small>What did this finetune secretly teach the model?</small></a></li><li><a href="#unlearning" data-i="7" style="--pc:var(--rose)"><b>8</b><span>Case 2: unlearning</span><small>Did unlearning actually erase the knowledge?</small></a></li><li><a href="#neuron-lens" data-i="8" style="--pc:var(--sky)"><b>9</b><span>The neuron-lens catalog</span><small>Where can I look up a neuron myself?</small></a></li><li><a href="#fine-print" data-i="9" style="--pc:var(--lemon)"><b>10</b><span>The fine print</span><small>What limits should I keep in mind?</small></a></li></ol></nav>
+  <nav class="pop pages-pop" id="pagesPop" hidden aria-label="Pages"><a class="hub" href="https://scasella.github.io/sketchnotes/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><span>All lessons</span><small>The sketchnotes index</small></a><ol><li><a href="#cover" data-i="0" style="--pc:var(--lemon)"><b>1</b><span>Returning to the neuron basis</span><small>Can we read a language model one neuron at a time?</small></a></li><li><a href="#one-neuron" data-i="1" style="--pc:var(--sky)"><b>2</b><span>One neuron, one small job</span><small>What does a single neuron actually do?</small></a></li><li><a href="#many-meanings" data-i="2" style="--pc:var(--rose)"><b>3</b><span>Objection 1: many meanings</span><small>Doesn’t one neuron mean lots of unrelated things?</small></a></li><li><a href="#drift" data-i="3" style="--pc:var(--sage)"><b>4</b><span>Objection 2: drifting meaning</span><small>Doesn’t meaning drift from layer to layer?</small></a></li><li><a href="#facts" data-i="4" style="--pc:var(--lilac)"><b>5</b><span>Objection 3: smeared facts</span><small>Aren’t facts smeared across thousands of neurons?</small></a></li><li><a href="#at-work" data-i="5" style="--pc:var(--lime)"><b>6</b><span>Neurons at work</span><small>Can neurons detect and steer with no extra training?</small></a></li><li><a href="#finetunes" data-i="6" style="--pc:var(--peach)"><b>7</b><span>Case 1: auditing finetunes</span><small>What did this finetune secretly teach the model?</small></a></li><li><a href="#unlearning" data-i="7" style="--pc:var(--rose)"><b>8</b><span>Case 2: unlearning</span><small>Did unlearning actually erase the knowledge?</small></a></li><li><a href="#neuron-lens" data-i="8" style="--pc:var(--sky)"><b>9</b><span>The neuron-lens catalog</span><small>Where can I look up a neuron myself?</small></a></li><li><a href="#fine-print" data-i="9" style="--pc:var(--lemon)"><b>10</b><span>The fine print</span><small>What limits should I keep in mind?</small></a></li></ol></nav>
 </div>
 <div class="dock dock-left" role="toolbar" aria-label="Pen colour and size"><div class="pill"><button type="button" class="sw" data-color="var(--ink)" aria-pressed="true" aria-label="Black ink"><i style="--c:var(--ink)"></i></button><button type="button" class="sw" data-color="var(--m-magenta)" aria-pressed="false" aria-label="Magenta"><i style="--c:var(--m-magenta)"></i></button><button type="button" class="sw" data-color="var(--m-orange)" aria-pressed="false" aria-label="Orange"><i style="--c:var(--m-orange)"></i></button><button type="button" class="sw more" data-cycle="1" aria-pressed="false" aria-label="More colours (tap again for the next one)"><i style="--c:var(--m-blue)"></i></button><hr><button type="button" class="sz" data-size="0" aria-pressed="false" aria-label="Fine tip"><i style="--d:7px"></i></button><button type="button" class="sz" data-size="1" aria-pressed="true" aria-label="Medium tip"><i style="--d:13px"></i></button><button type="button" class="sz" data-size="2" aria-pressed="false" aria-label="Broad tip"><i style="--d:19px"></i></button></div></div>
 <div class="dock dock-right">
@@ -706,6 +716,7 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
     <p class="sm">Sketchnotes by Claude. Every number comes from the two posts’ text and tables and from the neuron-lens README. The drawings are redrawn by hand, and anything marked “sketch” is schematic.</p>
   </div></div>
 </div></section>
+<p class="hubfoot"><a href="https://scasella.github.io/sketchnotes/">See all three sketchnotes lessons →</a></p>
 <svg class="inklayer" id="inkOver" aria-hidden="true"></svg>
 </main>
 <script>
@@ -713,7 +724,7 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const pages = $$('.page');
-  const questions = $$('#pagesPop a small').map((e) => e.textContent);
+  const questions = $$('#pagesPop ol a small').map((e) => e.textContent);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const paper = $('#paper'), over = $('#inkOver'), under = $('#inkUnder');
   const pagesPop = $('#pagesPop'), morePop = $('#morePop'), askBtn = $('#askBtn'), btnMore = $('#btnMore');
@@ -734,7 +745,7 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
     clearInterval(typing);
     $('#askN').textContent = (i + 1) + ' / ' + pages.length;
     askBtn.setAttribute('aria-label', 'Pages. Current page question: ' + text);
-    $$('#pagesPop a').forEach((a, j) => a.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    $$('#pagesPop ol a').forEach((a, j) => a.setAttribute('aria-current', j === i ? 'true' : 'false'));
     askQ.classList.remove('typing');   // the caret shows only while the question is being typed
     if (reduce || instant) { el.textContent = text; return; }
     let n = 0;
@@ -806,7 +817,7 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
   btnMore.addEventListener('click', () => toggleMore());
   pagesPop.addEventListener('click', (e) => {
     const a = e.target.closest('a');
-    if (!a) return;
+    if (!a || a.dataset.i === undefined) return;   // the "All lessons" row is an ordinary link
     e.preventDefault();
     togglePages(false);
     go(+a.dataset.i);
