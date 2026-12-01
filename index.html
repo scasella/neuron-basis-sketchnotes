@@ -9,12 +9,14 @@ body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display
 <body>
 <title>Neuron Basis Sketchnotes</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>/* dark paper unless the reader chose white; set before the first paint so the page never flashes white */
+(function(){var w=false;try{w=localStorage.getItem('nb-paper')==='white'}catch(e){}if(!w)document.documentElement.dataset.paper='dark'})();</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:ital,wght,BNCE,INFM@0,300..800,-100..100,0..100;1,300..800,-100..100,0..100&amp;family=Mynerve&amp;display=swap">
 <style>
 /* layout: one long notebook page scrolling inside a tablet frame; marker caps for headings,
    a pen hand for notes, typed stickers for model tokens, floating tool pills that really draw.
-   one look on purpose: white dot-grid paper, like the notes app it borrows from. A dark paper
-   is offered from the page's own menu (data-paper="dark"), not from the viewer's theme. */
+   dark dot-grid paper by default (data-paper="dark", set by a small script before the first paint);
+   white paper is offered from the page's own menu. The choice is the reader's, not the viewer's theme. */
 :root{
   --paper:#ffffff; --dot:#d3d4dc; --ink:#1b1b20; --ink-soft:#4b4c57; --pencil:#878893;
   --lilac:#dcc4f6; --lemon:#f9e08c; --rose:#f7c0bd; --sage:#c8ddd0; --lime:#e2ec9c; --sky:#bfe2f5; --peach:#fbd2aa;
@@ -375,7 +377,7 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
 <div class="drawhint" id="drawHint" role="status" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 19.8 5.4 15 15.9 4.5a1.9 1.9 0 0 1 2.7 0l.9.9a1.9 1.9 0 0 1 0 2.7L9 18.6l-4.8 1.2Z"/><path d="m14 6.4 3.6 3.6"/></svg><span class="t-touch">Drawing · two fingers scroll</span><span class="t-mouse">Drawing · the book returns to reading</span></div>
 <div class="pop more-pop" id="morePop" hidden>
   <h3>Sources</h3><a href="https://alignment.anthropic.com/2026/neuron-basis-theory/" target="_blank" rel="noopener">Part 1: Answering Three Objections</a><a href="https://alignment.anthropic.com/2026/neuron-basis-applications/" target="_blank" rel="noopener">Part 2: Using Neurons For Safety Applications</a><a href="https://github.com/stdlogits/neuron-lens" target="_blank" rel="noopener">neuron-lens on GitHub</a>
-  <button type="button" id="btnPaper" aria-pressed="false">Dark paper</button><button type="button" id="btnClear">Clear my scribbles</button>
+  <button type="button" id="btnPaper" aria-pressed="true">White paper</button><button type="button" id="btnClear">Clear my scribbles</button>
   <p>Pen, highlighter and eraser work on these notes. Your strokes stay in this tab and vanish on reload.</p>
 </div>
 <main class="paper" id="paper">
@@ -1034,7 +1036,7 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
     say('Cleared. Undo brings them back.');
   });
 
-  /* ── paper colour: white by default, dark on request ── */
+  /* ── paper colour: dark by default, white on request ── */
   const btnPaper = $('#btnPaper');
   function setPaper(dark, save) {
     if (dark) document.documentElement.dataset.paper = 'dark';
@@ -1044,7 +1046,9 @@ svg.dd{display:block;width:100%;height:auto;margin-inline:auto;overflow:visible}
     if (save) { try { localStorage.setItem('nb-paper', dark ? 'dark' : 'white'); } catch (err) { /* private window */ } }
   }
   btnPaper.addEventListener('click', () => setPaper(document.documentElement.dataset.paper !== 'dark', true));
-  try { if (localStorage.getItem('nb-paper') === 'dark') setPaper(true, false); } catch (err) { /* no storage */ }
+  let savedPaper = null;
+  try { savedPaper = localStorage.getItem('nb-paper'); } catch (err) { /* no storage: keep the default */ }
+  setPaper(savedPaper !== 'white', false);
 
   document.body.dataset.tool = 'read';
   cur = findCur();
